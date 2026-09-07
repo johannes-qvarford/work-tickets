@@ -2064,7 +2064,7 @@ def test_gitlab_client_squash_merges_and_validates_merge_response() -> None:
         merge_commit_sha="abcdef0123456789abcdef0123456789abcdef01",
         web_url="https://gitlab.example/group/repository/-/merge_requests/42",
     )
-    assert requests[0].method == "POST"
+    assert requests[0].method == "PUT"
     assert requests[0].url.raw_path == (
         b"/api/v4/projects/group%2Frepository/merge_requests/42/merge"
     )

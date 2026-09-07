@@ -85,7 +85,7 @@ class GitLabClient:
     def merge_merge_request(self, project_path: str, number: int) -> GitLabMergeRequest:
         """Merge an MR with squash enabled and validate GitLab's response."""
         response = self._request(
-            "POST",
+            "PUT",
             f"{self._api_prefix}/projects/{quote(project_path, safe='')}/merge_requests/"
             f"{number}/merge",
             json={"squash": True},
